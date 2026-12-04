@@ -17,7 +17,7 @@ namespace AmerikanVizeUygulamasi
             IstatistikleriYukle();
         }
 
-        // Veritabani baglantisini kontrol etme
+       
         private void VeritabaniBaglantisiniKontrolEt()
         {
             try
@@ -42,7 +42,7 @@ namespace AmerikanVizeUygulamasi
             }
         }
 
-        // Ana ekrandaki basvuru istatistiklerini yukleme
+        
         private void IstatistikleriYukle()
         {
             try
@@ -98,7 +98,7 @@ namespace AmerikanVizeUygulamasi
             }
         }
 
-        // Form acma islemi
+       
         private void FormAc(Form form)
         {
             using (form)
@@ -115,43 +115,42 @@ namespace AmerikanVizeUygulamasi
             IstatistikleriYukle();
         }
 
-        // Basvuru sahibi formu
+      
         private void btnBasvuruSahibi_Click(object sender, EventArgs e)
         {
             FormAc(new BasvuruSahibiForm());
         }
 
-        // Vize basvurusu formu
+        
         private void btnVizeBasvurusu_Click(object sender, EventArgs e)
         {
             FormAc(new VizeBasvurusuForm());
         }
 
-        // Randevu formu
         private void btnRandevu_Click(object sender, EventArgs e)
         {
             FormAc(new RandevuForm());
         }
 
-        // Mulakat formu
+       
         private void btnMulakat_Click(object sender, EventArgs e)
         {
             FormAc(new MulakatForm());
         }
 
-        // Belge islemleri formu
+      
         private void btnBelge_Click(object sender, EventArgs e)
         {
             FormAc(new BelgeIslemleriForm());
         }
 
-        // Vize karari formu
+       
         private void btnVizeKarari_Click(object sender, EventArgs e)
         {
             FormAc(new VizeKarariForm());
         }
 
-        // Odeme islemleri formu
+        
         private void btnOdeme_Click(object sender, EventArgs e)
         {
             FormAc(new OdemeİslemleriForm());
