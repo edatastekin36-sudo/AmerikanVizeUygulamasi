@@ -15,43 +15,43 @@ namespace AmerikanVizeUygulamasi
         {
             InitializeComponent();
 
-            // ComboBox ayarlari
+         
             cboVizeBasvurusu.DropDownStyle = ComboBoxStyle.DropDownList;
             cboKonsoloslukMerkezi.DropDownStyle = ComboBoxStyle.DropDownList;
             cboRandevuTuru.DropDownStyle = ComboBoxStyle.DropDownList;
             cboRandevuDurumu.DropDownStyle = ComboBoxStyle.DropDownList;
 
-            // Saat secimi
+            
             dtpRandevuSaati.Format = DateTimePickerFormat.Custom;
             dtpRandevuSaati.CustomFormat = "HH:mm";
             dtpRandevuSaati.ShowUpDown = true;
 
-            // Randevu turleri
+            
             cboRandevuTuru.Items.Add("Vize Görüşmesi");
             cboRandevuTuru.Items.Add("Belge Teslimi");
             cboRandevuTuru.Items.Add("Parmak İzi");
 
-            // Randevu durumlari
+            
             cboRandevuDurumu.Items.Add("Aktif");
             cboRandevuDurumu.Items.Add("Iptal");
 
-            // Buton olaylari
+            
             btnEkle.Click += btnEkle_Click;
             btnGuncelle.Click += btnGuncelle_Click;
             btnSil.Click += btnSil_Click;
             btnTemizle.Click += btnTemizle_Click;
             btnAra.Click += btnAra_Click;
 
-            // Tablo secim olayi
+           
             dgvRandevular.CellClick += dgvRandevular_CellClick;
 
-            // Form acildiginda verileri yukle
+            
             BasvurulariYukle();
             MerkezleriYukle();
             RandevulariYukle();
         }
 
-        // Vize basvurularini ComboBox'a yukler
+        
         private void BasvurulariYukle()
         {
             try
@@ -86,7 +86,7 @@ namespace AmerikanVizeUygulamasi
             }
         }
 
-        // Konsolosluk merkezlerini ComboBox'a yukler
+       
         private void MerkezleriYukle()
         {
             try
@@ -119,7 +119,7 @@ namespace AmerikanVizeUygulamasi
             }
         }
 
-        // Randevulari DataGridView'e yukler
+       
         private void RandevulariYukle()
         {
             try
@@ -187,7 +187,7 @@ namespace AmerikanVizeUygulamasi
             }
         }
 
-        // Secilen randevunun bilgilerini alanlara getirir
+        
         private void dgvRandevular_CellClick(object sender, DataGridViewCellEventArgs e)
         {
             if (e.RowIndex < 0)
@@ -207,7 +207,7 @@ namespace AmerikanVizeUygulamasi
             txtAd.Text = satir.Cells["ad"].Value.ToString();
             txtSoyad.Text = satir.Cells["soyad"].Value.ToString();
 
-            // DATE degerini DateOnly veya DateTime olarak okuyabilir
+         
             object tarihDegeri = satir.Cells["randevu_tarihi"].Value;
 
             if (tarihDegeri is DateOnly tarih)
@@ -222,7 +222,7 @@ namespace AmerikanVizeUygulamasi
             }
 
             
-            // TIME degeri TimeOnly olarak gelir
+         
             TimeOnly saat = (TimeOnly)satir.Cells["randevu_saati"].Value;
 
             dtpRandevuSaati.Value = DateTime.Today.Add(saat.ToTimeSpan());
@@ -234,7 +234,7 @@ namespace AmerikanVizeUygulamasi
                 satir.Cells["randevu_durumu"].Value.ToString();
         }
 
-        // Alanlari kontrol eder
+       
         private bool AlanlariKontrolEt()
         {
             if (string.IsNullOrWhiteSpace(txtAd.Text))
@@ -284,7 +284,7 @@ namespace AmerikanVizeUygulamasi
             return true;
         }
 
-        // SQL parametrelerini ekler
+        
         private void ParametreleriEkle(NpgsqlCommand komut)
         {
             komut.Parameters.AddWithValue(
@@ -315,7 +315,7 @@ namespace AmerikanVizeUygulamasi
                 cboRandevuDurumu.SelectedItem.ToString());
         }
 
-        // Randevu ekleme
+      
         private void btnEkle_Click(object sender, EventArgs e)
         {
             if (!AlanlariKontrolEt())
@@ -370,7 +370,7 @@ namespace AmerikanVizeUygulamasi
             }
         }
 
-        // Randevu guncelleme
+      
         private void btnGuncelle_Click(object sender, EventArgs e)
         {
             if (seciliRandevuId == -1)
@@ -425,7 +425,7 @@ namespace AmerikanVizeUygulamasi
             }
         }
 
-        // Randevu silme
+        
         private void btnSil_Click(object sender, EventArgs e)
         {
             if (seciliRandevuId == -1)
@@ -477,7 +477,7 @@ namespace AmerikanVizeUygulamasi
             }
         }
 
-        // Randevu arama
+       
         private void btnAra_Click(object sender, EventArgs e)
         {
             if (string.IsNullOrWhiteSpace(txtAra.Text))
@@ -559,7 +559,7 @@ namespace AmerikanVizeUygulamasi
             }
         }
 
-        // Alanlari temizleme
+      
         private void FormuTemizle()
         {
             seciliRandevuId = -1;
