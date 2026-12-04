@@ -522,13 +522,13 @@ namespace AmerikanVizeUygulamasi
             }
         }
 
-        // Arama yap
+        
         private void btnAra_Click(object sender, EventArgs e)
         {
             BelgeleriYukle(txtAra.Text.Trim());
         }
 
-        // Alanlari temizle
+       
         private void btnTemizle_Click(object sender, EventArgs e)
         {
             FormuTemizle();
