@@ -35,7 +35,7 @@ namespace AmerikanVizeUygulamasi
             VizeBasvurulariniYukle();
         }
 
-        // Basvuru sahiplerini ComboBox'a yukleme
+        
         private void BasvuruSahipleriniComboBoxaYukle()
         {
             try
@@ -75,7 +75,7 @@ namespace AmerikanVizeUygulamasi
             }
         }
 
-        // Secilen kisinin pasaportlarini yukleme
+       
         private void PasaportlariComboBoxaYukle(
             int basvuruSahibiId)
         {
@@ -124,7 +124,7 @@ namespace AmerikanVizeUygulamasi
             }
         }
 
-        // Basvuru sahibi secildiginde pasaportlarini yukleme
+        
         private void cboBasvuruSahibi_SelectedIndexChanged(
             object sender, EventArgs e)
         {
@@ -140,7 +140,7 @@ namespace AmerikanVizeUygulamasi
             PasaportlariComboBoxaYukle(basvuruSahibiId);
         }
 
-        // Vize turlerini ComboBox'a yukleme
+        
         private void VizeTurleriniYukle()
         {
             cboVizeTuru.Items.Clear();
@@ -152,7 +152,7 @@ namespace AmerikanVizeUygulamasi
             cboVizeTuru.SelectedIndex = -1;
         }
 
-        // DataGridView gorunumunu duzenleme
+       
         private void TabloyuDuzenle()
         {
             if (dgvVizeBasvurulari.Columns.Count == 0)
@@ -197,7 +197,7 @@ namespace AmerikanVizeUygulamasi
                 DataGridViewAutoSizeColumnsMode.Fill;
         }
 
-        // Vize basvurularini tabloya yukleme
+      
         private void VizeBasvurulariniYukle()
         {
             try
@@ -250,7 +250,7 @@ namespace AmerikanVizeUygulamasi
             }
         }
 
-        // Tablodaki satira tiklandiginda bilgileri forma aktarma
+        
         private void dgvVizeBasvurulari_CellClick(
             object sender, DataGridViewCellEventArgs e)
         {
@@ -288,7 +288,7 @@ namespace AmerikanVizeUygulamasi
             dtpBasvuruTarihi.Value = tarih.ToDateTime(TimeOnly.MinValue);
         }
 
-        // Form alanlarini temizleme
+        
         private void FormuTemizle()
         {
             seciliVizeBasvurusuId = -1;
@@ -315,7 +315,7 @@ namespace AmerikanVizeUygulamasi
             VizeBasvurulariniYukle();
         }
 
-        // Pasaport varsa ID'sini bulur, yoksa yeni pasaport olusturur
+        
         private int PasaportIdBulVeyaOlustur(
             NpgsqlConnection baglanti,
             int basvuruSahibiId)
@@ -382,7 +382,7 @@ namespace AmerikanVizeUygulamasi
             }
         }
 
-        // Yeni vize basvurusu ekleme
+       
         private void btnEkle_Click(object sender, EventArgs e)
         {
             if (cboBasvuruSahibi.SelectedIndex == -1 ||
@@ -472,7 +472,7 @@ namespace AmerikanVizeUygulamasi
             }
         }
 
-        // Vize basvurusunu guncelleme
+        
         private void btnGuncelle_Click(
             object sender, EventArgs e)
         {
@@ -573,7 +573,7 @@ namespace AmerikanVizeUygulamasi
             }
         }
 
-        // Vize basvurusunu silme
+        
         private void btnSil_Click(object sender, EventArgs e)
         {
             if (seciliVizeBasvurusuId == -1)
@@ -635,7 +635,7 @@ namespace AmerikanVizeUygulamasi
             }
         }
 
-        // Vize basvurularinda arama yapma
+        
         private void btnAra_Click(object sender, EventArgs e)
         {
             string aranan = txtAra.Text.Trim();
