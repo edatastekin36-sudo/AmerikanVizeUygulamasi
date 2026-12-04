@@ -16,7 +16,7 @@ namespace AmerikanVizeUygulamasi
         {
             InitializeComponent();
 
-            // Gorevli kodlarini ComboBox'a ekle
+           
             cboGorevliKodu.DropDownStyle = ComboBoxStyle.DropDownList;
 
             cboGorevliKodu.Items.Clear();
@@ -27,10 +27,10 @@ namespace AmerikanVizeUygulamasi
 
             cboGorevliKodu.SelectedIndex = -1;
 
-            // ComboBox ayarlari
+        
             cboRandevu.DropDownStyle = ComboBoxStyle.DropDownList;
 
-            // Olaylari bagla
+          
             Load += MulakatForm_Load;
 
             btnEkle.Click += btnEkle_Click;
@@ -50,7 +50,7 @@ namespace AmerikanVizeUygulamasi
             MulakatlariYukle();
         }
 
-        // Randevulari ComboBox'a yukle
+       
         private void RandevulariYukle()
         {
             try
@@ -92,7 +92,7 @@ namespace AmerikanVizeUygulamasi
             }
         }
 
-        // Secilen randevuya gore ad, soyad ve tarihi doldur
+        
         private void cboRandevu_SelectedIndexChanged(object sender, EventArgs e)
         {
             if (cboRandevu.SelectedItem is DataRowView satir)
@@ -105,7 +105,7 @@ namespace AmerikanVizeUygulamasi
             }
         }
 
-        // Veritabanindaki mulakatlari listele
+       
         private void MulakatlariYukle(string arama = "")
         {
             try
@@ -183,7 +183,7 @@ namespace AmerikanVizeUygulamasi
             }
         }
 
-        // Tarih degerini DateTime'a donustur
+       
         private DateTime TarihDonustur(object deger)
         {
             if (deger is DateOnly tarih)
@@ -199,7 +199,7 @@ namespace AmerikanVizeUygulamasi
             return Convert.ToDateTime(deger);
         }
 
-        // Alanlari kontrol et
+      
         private bool AlanlariKontrolEt()
         {
             if (cboRandevu.SelectedIndex == -1)
@@ -248,7 +248,7 @@ namespace AmerikanVizeUygulamasi
             return true;
         }
 
-        // Mulakat ekle
+      
         private void btnEkle_Click(object sender, EventArgs e)
         {
             if (!AlanlariKontrolEt())
@@ -310,7 +310,7 @@ namespace AmerikanVizeUygulamasi
             }
         }
 
-        // Mulakat guncelle
+      
         private void btnGuncelle_Click(object sender, EventArgs e)
         {
             if (seciliMulakatId == -1)
@@ -385,7 +385,7 @@ namespace AmerikanVizeUygulamasi
             }
         }
 
-        // Tablodan secilen mulakatin bilgilerini alanlara getir
+       
         private void dgvMulakatlar_CellClick(
             object sender, DataGridViewCellEventArgs e)
         {
@@ -415,7 +415,7 @@ namespace AmerikanVizeUygulamasi
                 TarihDonustur(satir.Cells["mulakat_tarihi"].Value);
         }
 
-        // Mulakat sil
+     
         private void btnSil_Click(object sender, EventArgs e)
         {
             if (seciliMulakatId == -1)
@@ -476,13 +476,13 @@ namespace AmerikanVizeUygulamasi
             }
         }
 
-        // Arama yap
+      
         private void btnAra_Click(object sender, EventArgs e)
         {
             MulakatlariYukle(txtAra.Text.Trim());
         }
 
-        // Alanlari temizle
+       
         private void btnTemizle_Click(object sender, EventArgs e)
         {
             FormuTemizle();
