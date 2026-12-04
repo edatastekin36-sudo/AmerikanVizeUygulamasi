@@ -16,7 +16,7 @@ namespace AmerikanVizeUygulamasi
         {
             InitializeComponent();
 
-            // ComboBox ayarlari
+           
             cboVizeBasvurusu.DropDownStyle = ComboBoxStyle.DropDownList;
             cboTarife.DropDownStyle = ComboBoxStyle.DropDownList;
             cboOdemeYontemi.DropDownStyle = ComboBoxStyle.DropDownList;
@@ -25,7 +25,7 @@ namespace AmerikanVizeUygulamasi
             cboOdemeYontemi.Items.Add("Kredi Karti");
             cboOdemeYontemi.Items.Add("Banka Havalesi");
 
-            // Click olaylarini garantiye al
+        
             btnEkle.Click -= btnEkle_Click;
             btnEkle.Click += btnEkle_Click;
 
@@ -41,7 +41,7 @@ namespace AmerikanVizeUygulamasi
             btnAra.Click -= btnAra_Click;
             btnAra.Click += btnAra_Click;
 
-            // Diger olaylar
+           
             cboVizeBasvurusu.SelectedIndexChanged -= cboVizeBasvurusu_SelectedIndexChanged;
             cboVizeBasvurusu.SelectedIndexChanged += cboVizeBasvurusu_SelectedIndexChanged;
 
@@ -63,7 +63,7 @@ namespace AmerikanVizeUygulamasi
             return Convert.ToInt32(combo.SelectedValue);
         }
 
-        // Basvurulari ComboBox'a yukler
+        
         private void BasvurulariGetir()
         {
             try
@@ -101,7 +101,7 @@ namespace AmerikanVizeUygulamasi
             }
         }
 
-        // Basvuru secildiginde ad, soyad ve tarife bilgilerini getirir
+        
         private void cboVizeBasvurusu_SelectedIndexChanged(
             object sender, EventArgs e)
         {
@@ -116,7 +116,7 @@ namespace AmerikanVizeUygulamasi
             }
         }
 
-        // Vize turune uygun harc tarifelerini getirir
+        
         private void TarifeleriGetir(string vizeTuru)
         {
             try
@@ -156,7 +156,7 @@ namespace AmerikanVizeUygulamasi
             }
         }
 
-        // Odeme tarihini guvenli sekilde DateTime'a cevirir
+       
         private DateTime TarihiCevir(object deger)
         {
             if (deger == null || deger == DBNull.Value)
@@ -197,7 +197,7 @@ namespace AmerikanVizeUygulamasi
             return sonuc.Date;
         }
 
-        // DataGridView sutunlarini ayarlar
+      
         private void TabloyuAyarla()
         {
             if (dgvOdemeler.Columns.Count == 0)
@@ -216,7 +216,7 @@ namespace AmerikanVizeUygulamasi
             dgvOdemeler.Columns["odeme_yontemi"].HeaderText = "Odeme Yontemi";
         }
 
-        // Tum odemeleri listeler
+     
         private void OdemeleriGetir()
         {
             try
@@ -261,7 +261,7 @@ namespace AmerikanVizeUygulamasi
             }
         }
 
-        // Odeme ekleme
+       
         private void btnEkle_Click(object sender, EventArgs e)
         {
             int basvuruId = SeciliDeger(cboVizeBasvurusu);
@@ -319,7 +319,7 @@ namespace AmerikanVizeUygulamasi
             }
         }
 
-        // Odeme guncelleme
+     
         private void btnGuncelle_Click(object sender, EventArgs e)
         {
             if (dgvOdemeler.CurrentRow == null ||
@@ -392,7 +392,7 @@ namespace AmerikanVizeUygulamasi
             }
         }
 
-        // Odeme silme
+        
         private void btnSil_Click(object sender, EventArgs e)
         {
             if (dgvOdemeler.CurrentRow == null ||
@@ -442,7 +442,7 @@ namespace AmerikanVizeUygulamasi
             }
         }
 
-        // Odeme arama
+      
         private void btnAra_Click(object sender, EventArgs e)
         {
             try
@@ -496,7 +496,7 @@ namespace AmerikanVizeUygulamasi
             }
         }
 
-        // Secilen odeme bilgilerini alanlara getirir
+       
         private void dgvOdemeler_CellClick(
             object sender, DataGridViewCellEventArgs e)
         {
@@ -538,7 +538,7 @@ namespace AmerikanVizeUygulamasi
             }
         }
 
-        // Alanlari temizler
+      
         private void btnTemizle_Click(object sender, EventArgs e)
         {
             AlanlariTemizle();
