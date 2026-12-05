@@ -1,4 +1,3 @@
-﻿
 using System;
 using System.Data;
 using System.Windows.Forms;
@@ -15,7 +14,7 @@ namespace AmerikanVizeUygulamasi
         public VizeKarariForm()
         {
             InitializeComponent();
-          
+
 
             cboKararDurumu.Items.Clear();
             cboKararDurumu.Items.Add("Onay");
@@ -59,7 +58,7 @@ namespace AmerikanVizeUygulamasi
             dgvVizeKararlari.AllowUserToAddRows = false;
         }
 
-        
+        // Basvurulari ComboBox'a yukler
         private void BasvurulariGetir()
         {
             try
@@ -98,14 +97,17 @@ namespace AmerikanVizeUygulamasi
             }
         }
 
-       
+        // Secilen basvurunun bilgilerini, mulakatlarini ve kararini getirir
         private void cboVizeBasvurusu_SelectedIndexChanged(
             object sender, EventArgs e)
         {
             int? basvuruId = SeciliDeger(cboVizeBasvurusu);
 
             if (basvuruId == null)
+            {
+                lblKararSonucu.Text = "";
                 return;
+            }
 
             try
             {
@@ -141,6 +143,9 @@ namespace AmerikanVizeUygulamasi
                 }
 
                 MulakatlariGetir(basvuruId.Value);
+
+                lblKararSonucu.Text =
+                    veritabani.VizeKarariSorgula(basvuruId.Value);
             }
             catch (Exception hata)
             {
@@ -149,7 +154,7 @@ namespace AmerikanVizeUygulamasi
             }
         }
 
-       
+        // Secilen basvuruya ait mulakatlari getirir
         private void MulakatlariGetir(int basvuruId)
         {
             try
@@ -194,7 +199,7 @@ namespace AmerikanVizeUygulamasi
             }
         }
 
-       
+        // Karar durumuna gore red kodu alanini acar veya kapatir
         private void cboKararDurumu_SelectedIndexChanged(
             object sender, EventArgs e)
         {
@@ -209,7 +214,7 @@ namespace AmerikanVizeUygulamasi
             }
         }
 
-        
+        // Veritabanindaki karar kayitlarini listeler
         private void KararlariGetir(string arama = "")
         {
             try
@@ -277,7 +282,7 @@ namespace AmerikanVizeUygulamasi
             }
         }
 
-       
+        // Yeni karar ekler
         private void btnEkle_Click(object sender, EventArgs e)
         {
             int? basvuruId = SeciliDeger(cboVizeBasvurusu);
@@ -367,7 +372,7 @@ namespace AmerikanVizeUygulamasi
             }
         }
 
-       
+        // Secilen karari gunceller
         private void btnGuncelle_Click(object sender, EventArgs e)
         {
             int? basvuruId = SeciliDeger(cboVizeBasvurusu);
@@ -469,7 +474,7 @@ namespace AmerikanVizeUygulamasi
             }
         }
 
-       
+        // Secilen karari siler
         private void btnSil_Click(object sender, EventArgs e)
         {
             if (seciliKararId == -1)
@@ -518,13 +523,13 @@ namespace AmerikanVizeUygulamasi
             }
         }
 
-       
+        // Arama yapar
         private void btnAra_Click(object sender, EventArgs e)
         {
             KararlariGetir(txtAra.Text.Trim());
         }
 
-       
+        // Form alanlarini temizler
         private void btnTemizle_Click(object sender, EventArgs e)
         {
             AlanlariTemizle();
@@ -549,10 +554,12 @@ namespace AmerikanVizeUygulamasi
             dtpKararTarihi.Value = DateTime.Today;
             txtAra.Clear();
 
+            lblKararSonucu.Text = "";
+
             dgvVizeKararlari.ClearSelection();
         }
 
-      
+        // Tablodan secilen kaydin bilgilerini alanlara aktarir
         private void dgvVizeKararlari_CellClick(
             object sender, DataGridViewCellEventArgs e)
         {
@@ -605,7 +612,7 @@ namespace AmerikanVizeUygulamasi
                 cboKararDurumu.Text == "Ret";
         }
 
-       
+        // ComboBox secili degerini guvenli sekilde alir
         private int? SeciliDeger(ComboBox combo)
         {
             if (combo.SelectedValue == null)
