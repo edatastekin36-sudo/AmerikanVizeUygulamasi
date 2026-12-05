@@ -1,4 +1,3 @@
-﻿
 using System;
 using System.Data;
 using System.Windows.Forms;
@@ -127,7 +126,8 @@ namespace AmerikanVizeUygulamasi
             }
         }
 
-        // Basvuru secilince ad ve soyadi otomatik doldur
+        // Basvuru secilince ad ve soyadi otomatik doldur,
+        // basvurunun belgelerini fonksiyonla listele
         private void cboVizeBasvurusu_SelectedIndexChanged(
             object sender, EventArgs e)
         {
@@ -135,6 +135,25 @@ namespace AmerikanVizeUygulamasi
             {
                 txtAd.Text = satir["ad"].ToString();
                 txtSoyad.Text = satir["soyad"].ToString();
+
+                try
+                {
+                    int basvuruId =
+                        Convert.ToInt32(satir["vize_basvurusu_id"]);
+
+                    lblBelgeListesi.Text =
+                        veritabani.BasvuruBelgeleriniListele(basvuruId);
+                }
+                catch (Exception hata)
+                {
+                    MessageBox.Show(
+                        "Belgeler listelenirken hata olustu: " +
+                        hata.Message);
+                }
+            }
+            else
+            {
+                lblBelgeListesi.Text = "";
             }
         }
 
@@ -522,13 +541,13 @@ namespace AmerikanVizeUygulamasi
             }
         }
 
-        
+        // Arama yap
         private void btnAra_Click(object sender, EventArgs e)
         {
             BelgeleriYukle(txtAra.Text.Trim());
         }
 
-       
+        // Alanlari temizle
         private void btnTemizle_Click(object sender, EventArgs e)
         {
             FormuTemizle();
@@ -545,6 +564,8 @@ namespace AmerikanVizeUygulamasi
             txtAd.Clear();
             txtSoyad.Clear();
             txtAra.Clear();
+
+            lblBelgeListesi.Text = "";
 
             dgvBelgeler.ClearSelection();
         }
