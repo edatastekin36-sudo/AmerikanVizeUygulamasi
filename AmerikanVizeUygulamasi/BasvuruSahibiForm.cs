@@ -1,4 +1,3 @@
-﻿
 using System;
 using System.Data;
 using System.Windows.Forms;
@@ -154,6 +153,16 @@ namespace AmerikanVizeUygulamasi
             dtpDogumTarihi.Value = Convert.ToDateTime(
                 satir.Cells["dogum_tarihi"].Value
             );
+
+            try
+            {
+                long sayi = veritabani.BasvuruSayisiBul(seciliBasvuruSahibiId);
+                lblBasvuruSayisi.Text = "Toplam vize basvurusu: " + sayi;
+            }
+            catch (Exception hata)
+            {
+                MessageBox.Show("Basvuru sayisi alinirken hata olustu: " + hata.Message);
+            }
         }
 
         private void btnGuncelle_Click(object sender, EventArgs e)
